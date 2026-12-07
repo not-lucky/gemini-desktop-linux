@@ -137,6 +137,18 @@ function isInternalOverlayUrl(rawUrl) {
   return /\/(?:settings|top_bar|back_bar|find_bar|permission_dialog|display_capture_dialog|crash_reporting_dialog|update_banner)\.html(?:[?#]|$)/.test(rawUrl);
 }
 
+// Google serves the cookie exchange from country domains (accounts.google.co.in,
+// accounts.google.co.uk, accounts.google.com.au, ...), which upstream's
+// google.com-only trust list rejects.
+const GOOGLE_COUNTRY_HOST_RE = /^(?:accounts|www)\.google\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
+const GOOGLE_COUNTRY_APEX_RE = /^google\.[a-z]{2,3}(?:\.[a-z]{2})?$/;
+
+function isTrustedSigninHost(hostname) {
+  const host = typeof hostname === 'string' ? hostname.trim().toLowerCase() : '';
+  if (!host) return false;
+  return GOOGLE_COUNTRY_HOST_RE.test(host) || GOOGLE_COUNTRY_APEX_RE.test(host);
+}
+
 function findMainWebContents() {
   const win = mainWindow();
   const children = win && !win.isDestroyed() ? (win.contentView?.children || []) : [];
@@ -1964,6 +1976,7 @@ module.exports = {
   setSandboxPolicy,
   settingsMessages,
   desktopSettingsLabel,
+  isTrustedSigninHost,
   trayDevToolsLabel,
   trackMainWindowBounds,
   attachWindowRenderThrottle,

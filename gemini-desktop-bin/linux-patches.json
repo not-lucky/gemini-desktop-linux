@@ -496,6 +496,17 @@
     "fix": "function $FN() { if (!$NE || $NE.isDestroyed() || $NE.isMinimized?.() || !$U || $U.webContents.isDestroyed()) return; $U.setBounds(require(\"./linux.cjs\").computeLayoutBounds($NE.getContentBounds(), $YE).content); }"
   },
   {
+    "id": "linux-signin-country-domain-trust",
+    "language": "JavaScript",
+    "files": ["src/main.js"],
+    "metadata": {"expectedMatches": "1"},
+    "rule": {
+      "kind": "return_statement",
+      "pattern": "return $N === \"www.google.com\" || $N === \"google.com\" || $W !== \"prod\" && $N === \"accounts.sandbox.google.com\""
+    },
+    "fix": "return require(\"./linux.cjs\").isTrustedSigninHost($N) || $N === \"www.google.com\" || $N === \"google.com\" || $W !== \"prod\" && $N === \"accounts.sandbox.google.com\""
+  },
+  {
     "id": "linux-connector-binary-path",
     "language": "JavaScript",
     "files": ["src/main.js"],

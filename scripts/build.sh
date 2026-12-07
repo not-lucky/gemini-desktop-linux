@@ -450,6 +450,7 @@ cmd_test() {
   done
   node --test "${SRC_DIR}/linux-userscripts.test.cjs"
   node --test "${SRC_DIR}/linux-render-throttle.test.cjs"
+  node --test "${SRC_DIR}/linux-signin-host.test.cjs"
   ensure_go_deps
   echo "Running Go connector tests..."
   (
